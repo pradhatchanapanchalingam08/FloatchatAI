@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme tokens (space-separated RGB so Tailwind opacity modifiers work) ---------- */
+:root {                                   /* dark (default) */
+  --ink: 255 255 255;
+  --foam-50: 244 250 251; --foam-100: 232 241 242; --foam-300: 199 216 222; --foam-500: 146 169 184;
+  --surge-400: 94 234 212; --surge-500: 45 212 191;
+  --coral-400: 255 138 117; --coral-500: 255 107 91;
+  --amber-400: 245 200 119; --amber-500: 242 184 75;
+  --page-from: #0B1E33; --page-mid: #082436; --page-to: #051620;
+  --glass: rgba(255,255,255,0.06); --glass-border: rgba(255,255,255,0.10);
+  --chart-text: #C7D8DE; --chart-grid: rgba(255,255,255,0.08); --chart-bg: #0F2A47;
+  color-scheme: dark;
+}
+.light {
+  --ink: 11 30 51;
+  --foam-50: 8 24 41; --foam-100: 18 41 58; --foam-300: 58 85 104; --foam-500: 91 116 134;
+  --surge-400: 13 148 136; --surge-500: 20 184 166;
+  --coral-400: 214 69 50; --coral-500: 229 80 63;
+  --amber-400: 168 112 14; --amber-500: 217 156 46;
+  --page-from: #F4FAFB; --page-mid: #E8F1F2; --page-to: #DCE9EC;
+  --glass: rgba(255,255,255,0.80); --glass-border: rgba(11,30,51,0.10);
+  --chart-text: #3A5568; --chart-grid: rgba(11,30,51,0.10); --chart-bg: #FFFFFF;
+  color-scheme: light;
+}
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body {
+    @apply font-body antialiased min-h-screen text-foam-100;
+    background: linear-gradient(180deg, var(--page-from) 0%, var(--page-mid) 45%, var(--page-to) 100%) fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { @apply bg-surge-500/40; }
+  :focus-visible { outline: 2px solid rgb(var(--surge-400)); outline-offset: 2px; }
+  select option { color: #0B1E33; background: #fff; }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    @apply backdrop-blur-xl shadow-glass rounded-2xl;
+  }
+  .depth-gauge {
+    background: repeating-linear-gradient(to bottom, rgb(var(--surge-400) / 0.55) 0, rgb(var(--surge-400) / 0.55) 1px, transparent 1px, transparent 24px);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-surge-500 text-abyss-950 font-semibold px-4 py-2.5
+           transition-all hover:brightness-110 hover:shadow-glow-surge active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:hover:brightness-100;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/15 text-foam-100 px-4 py-2.5
+           transition-all hover:bg-ink/10 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-coral-500/40 text-coral-400 px-3 py-2
+           transition-all hover:bg-coral-500/10 active:scale-[0.98] disabled:opacity-50;
+  }
+  .input-field {
+    @apply w-full rounded-xl bg-ink/5 border border-ink/15 px-3.5 py-2.5 text-foam-50 text-sm placeholder:text-foam-500
+           focus:border-surge-400 focus:ring-1 focus:ring-surge-400 outline-none transition-colors;
+  }
+  .label-eyebrow { @apply text-xs uppercase tracking-[0.15em] text-surge-400 font-semibold; }
+  .field-label { @apply text-xs text-foam-500 mb-1.5 block; }
+}
+
+.leaflet-container { background: var(--page-from) !important; font-family: 'Inter', sans-serif; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fff; color: #0B1E33; }

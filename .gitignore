@@ -1,0 +1,19 @@
+backend/target/
+backend/generated-reports/
+**/__pycache__/
+*.pyc
+.venv/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.local
+docker/.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+# Environment files and secrets
+docker/.env.demo
+docker/.env
+.env.*
+!.env.example

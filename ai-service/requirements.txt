@@ -1,0 +1,10 @@
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.30,<0.32
+sqlalchemy>=2.0.35,<2.1
+psycopg2-binary>=2.9.9,<3
+pydantic>=2.9,<3
+pydantic-settings>=2.5,<3
+numpy>=1.26,<3
+pandas>=2.2,<3
+# Optional LLM phrasing (only imported when USE_LLM=true)
+langchain-openai>=0.2,<0.4

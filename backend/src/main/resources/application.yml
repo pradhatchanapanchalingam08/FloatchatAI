@@ -1,0 +1,67 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: floatchat-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/floatchat}
+    username: ${DB_USERNAME:floatchat_user}
+    password: ${DB_PASSWORD:floatchat_pass}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # schema is owned by Flyway (db/migration)
+    properties:
+      hibernate:
+        jdbc.batch_size: 500
+        order_inserts: true
+  flyway:
+    enabled: true
+    # Set FLYWAY_EXTRA_LOCATIONS=",classpath:db/sample" to load the bundled sample ARGO dataset.
+    locations: "classpath:db/migration${FLYWAY_EXTRA_LOCATIONS:}"
+    baseline-on-migrate: false
+    ignore-migration-patterns: "*:missing"   # allows turning the sample dataset off after it was applied
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:floatchat-dev-only-secret-change-in-production-0123456789abcdef}
+    expiration-ms: ${JWT_EXPIRATION_MS:28800000}      # 8 hours
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  ai-service:
+    base-url: ${AI_SERVICE_URL:http://localhost:8000}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:20}
+  reports:
+    storage-path: ${REPORTS_PATH:./generated-reports}
+  seed-demo-users: ${SEED_DEMO_USERS:false}           # demo accounts (dev/demo only)
+  bootstrap-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  login-rate-limit:
+    max-attempts: ${LOGIN_MAX_ATTEMPTS:8}
+    window-minutes: ${LOGIN_WINDOW_MINUTES:10}
+
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+
+springdoc:
+  swagger-ui.path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.floatchat: INFO
