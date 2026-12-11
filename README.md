@@ -19,6 +19,8 @@ Requires Docker + Docker Compose.
 make demo            # = docker compose --env-file docker/.env.demo up --build -d
 open http://localhost:8088
 ```
+ **ADMIN MAIL ID:floatchat2025ai@gmail.com
+ PASSWORD:float@2025**
 Demo logins (password `Password@123`): `admin@floatchat.in` · `researcher@floatchat.in` · `student@floatchat.in`.
 The demo loads a bundled **synthetic** sample dataset (24 floats, 2023–2025, with a built-in warming trend).
 Run `make smoke` for an automated end-to-end check of the running stack.
